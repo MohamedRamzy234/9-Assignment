@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContactHub - Smart Contact Manager</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-address-book"></i></div>
+        <div class="brand-text">
+          <h1>Contact<span>Hub</span></h1>
+          <p>Smart Contact Manager</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-add" id="openModalBtn">
+          <i class="fa-solid fa-plus"></i> Add Contact
+        </button>
+        <button class="icon-btn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+        <button class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="User Avatar" class="user-avatar" />
+      </div>
+    </header>
+
+    <!-- Top Metrics -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon total"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-info">
+          <div class="label">Total</div>
+          <div class="value" id="totalCount">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon fav"><i class="fa-solid fa-star"></i></div>
+        <div class="stat-info">
+          <div class="label">Favorites</div>
+          <div class="value" id="favCount">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon emergency"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="stat-info">
+          <div class="label">Emergency</div>
+          <div class="value" id="emergencyCount">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Grid Layout -->
+    <div class="main-layout">
+      <!-- Main Contact List Column -->
+      <div class="content-area">
+        <div class="section-header">
+          <h2>All Contacts</h2>
+          <p id="manageSubtitle">Manage and organize your 0 contacts</p>
+        </div>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search by name, phone, or email..." />
+        </div>
+
+        <!-- Contacts List Container -->
+        <div class="contacts-list" id="contactsList"></div>
+
+        <!-- Main Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon"><i class="fa-solid fa-address-book"></i></div>
+          <h3>No contacts found</h3>
+          <p>Click "Add Contact" to get started</p>
+        </div>
+      </div>
+
+      <!-- Side Panels Column -->
+      <div class="sidebar">
+        <!-- Favorites Side Panel -->
+        <div class="panel-card">
+          <div class="panel-header fav-header">
+            <div class="stat-icon fav" style="width:36px; height:36px; font-size:14px;"><i class="fa-solid fa-star"></i></div>
+            <div class="title-text">
+              <h4>Favorites</h4>
+              <p>Quick access to starred contacts</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="mini-contacts-list" id="favSidebarList"></div>
+            <div class="panel-empty" id="favEmpty">No favorites yet</div>
+          </div>
+        </div>
+
+        <!-- Emergency Side Panel -->
+        <div class="panel-card">
+          <div class="panel-header emergency-header">
+            <div class="stat-icon emergency" style="width:36px; height:36px; font-size:14px;"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="title-text">
+              <h4>Emergency</h4>
+              <p>Important contacts for urgent calls</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="mini-contacts-list" id="emergencySidebarList"></div>
+            <div class="panel-empty" id="emergencyEmpty">No emergency contacts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Adding/Editing Contacts -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Contact</h3>
+        <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="contactForm">
+        <input type="hidden" id="contactId" />
+        
+        <div class="form-group">
+          <label for="nameInput">Full Name *</label>
+          <input type="text" id="nameInput" placeholder="John Doe" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="phoneInput">Phone Number *</label>
+          <input type="tel" id="phoneInput" placeholder="+1 234 567 890" required />
+        </div>
+
+        <div class="form-group">
+          <label for="emailInput">Email Address *</label>
+          <input type="email" id="emailInput" placeholder="john@example.com" required />
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="favInput" /> Favorite
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="emergencyInput" /> Emergency
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-submit" id="saveBtn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Script File -->
+  <script src="script.js"></script>
+</body>
+</html>
