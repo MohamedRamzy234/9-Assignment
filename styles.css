@@ -38,6 +38,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: rgb(252, 252, 254);
 }
 
 .brand {
